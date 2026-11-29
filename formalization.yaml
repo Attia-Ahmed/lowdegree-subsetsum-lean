@@ -142,8 +142,12 @@ review:
   notes: >-
     Statements checked against the paper's theorem statements; Lean kernel check, axiom check,
     and a check that every Challenge declaration has the same elaborated type (and, for
-    definitions, the same value) in the Solution, done by hand. Comparator itself has not been
-    run (it needs Linux sandboxing); it must be run on Linux before submission.
+    definitions, the same value) in the Solution, done by hand. scripts/check.py compiles the
+    Challenge and the Solution, elaborates every Challenge statement against the Solution's
+    theorem, checks the axioms, and runs the toolchain's `lake comparator` on `leanexport`
+    exports of both modules (constant-by-constant comparison and kernel replay): PASS. Locally
+    the comparator runs with `--inadvisably-no-sandbox`, since its `bwrap` sandbox exists only
+    on Linux; the sandbox isolates untrusted code and does not change the check.
 
 alignment:
   namespace: "SubsetSumLowDegree"

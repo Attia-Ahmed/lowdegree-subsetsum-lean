@@ -37,11 +37,15 @@ Files:
   expectations as null inner products), `sum_sgn_eq` (permutation symmetry in the integer model)
   and `var_le` (the variance step for `g_i(T) + c_i(a)`).
 - `comparator.json`: the eight theorems checked by Comparator.
+- `scripts/check.py`: local checker. Compiles Challenge and Solution, elaborates every Challenge
+  statement against the Solution's theorem, checks `#print axioms`, and runs `lake comparator`
+  on `leanexport` exports of both modules (on macOS without the Linux-only `bwrap` sandbox).
 
 Paper: A. Ahmed, *Low-degree bounds for planted Subset Sum, modulo M and over the integers*
 (preprint, 2026).
 
 Lean `v4.35.0-rc4`, Mathlib `f0469b25`. Build with `lake exe cache get && lake build`.
+Check with `python3 scripts/check.py .`.
 `#print axioms` for all eight theorems gives `propext`, `Classical.choice`, `Quot.sound`.
 
 Licence: Apache 2.0.
