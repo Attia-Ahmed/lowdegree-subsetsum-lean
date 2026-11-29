@@ -1,0 +1,19 @@
+{
+  "challenge_module": "SubsetSumLowDegree.Challenge",
+  "solution_module": "SubsetSumLowDegree.Solution",
+  "theorem_names": [
+    "SubsetSumLowDegree.Modular.theoremG",
+    "SubsetSumLowDegree.Modular.theoremG_eq",
+    "SubsetSumLowDegree.Modular.theoremG'_norm",
+    "SubsetSumLowDegree.Modular.theoremG'",
+    "SubsetSumLowDegree.Modular.theoremH_le",
+    "SubsetSumLowDegree.Modular.theoremH",
+    "SubsetSumLowDegree.Integer.theoremI1_T",
+    "SubsetSumLowDegree.Integer.theoremI1_V1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

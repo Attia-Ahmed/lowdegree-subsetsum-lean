@@ -1,0 +1,181 @@
+version: "v0.4"
+
+project:
+  name: "Low-degree bounds for planted Subset Sum, modulo M and over the integers"
+  description: >-
+    Planted Subset Sum: weights a = (a_1, …, a_n) uniform, a hidden x* ∈ {0,1}ⁿ uniform and
+    independent of a, and the target T = ⟨x*, a⟩. An estimator of coordinate degree D is a real
+    linear combination of functions of (a, T) that each depend on at most D of the n + 1
+    coordinates; polynomials of total degree at most D in the numbers, or in their binary digits,
+    are examples. Modulo M (a_j, T ∈ ZMod M): the largest correlation of coordinate-degree-D
+    estimators with the signs 2x*_i − 1 is √(n(M−1)V)/2ⁿ in the null norm, with
+    V = Σ_{j<D} C(n, j), attained exactly (Theorem G); planted and null second moments agree up to
+    the factor 1 − Σ_{j<2D} C(n, j)/2ⁿ, which gives the same bound in the planted norm
+    (Theorem G′); the low-degree detection advantage is exactly √(1 + (M−1)V/4ⁿ) (Theorem H).
+    Over the integers (T not reduced): estimators that are functions of T alone, or of the form
+    g_i(T) + c_i(a) (which contains coordinate degree 1), have total correlation at most the
+    trivial scale (Theorem I1). These are bounds against one class of estimators; they say nothing
+    about other polynomial-time algorithms.
+  authors:
+    - "Attia Ahmed"
+  responsible_maintainers:
+    - "Attia Ahmed"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Low-degree bounds for planted Subset Sum, modulo M and over the integers"
+    authors:
+      - "Attia Ahmed"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "n/a"
+    note: >-
+      The author's argument, formalized here. Modulo M: the centred indicators M·1[T = ⟨x, a⟩] − 1
+      are orthogonal to every function that leaves out one coordinate of supp(x) ∪ {T}, and form an
+      orthogonal family of equal norms, so the degree-D projection of the likelihood ratio is the
+      sum over candidates of weight below D. Over the integers: permutation symmetry of (a, x*)
+      and Cauchy–Schwarz on the joint space. No earlier statement of these exact bounds was found;
+      the method is the standard low-degree projection argument.
+  - title: "Computational barriers to estimation from low-degree polynomials"
+    authors:
+      - "T. Schramm"
+      - "A. S. Wein"
+    id: "doi:10.1214/22-AOS2179"
+    type: "article"
+    location: "Annals of Statistics 50 (2022); the low-degree correlation Corr_{≤D} and its bound by the projected likelihood"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The framework for low-degree recovery bounds used here (correlation of a degree-D estimator
+      with a hidden signal, bounded through the projection of the planted law onto low degree).
+      Not formalized here.
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "cs.CC"
+    - "math.PR"
+    - "math.ST"
+  msc2020:
+    - "68Q17"
+    - "68Q87"
+    - "62B10"
+    - "11B13"
+
+status:
+  scope: >-
+    Finite exact statements for every n, every M ≥ 1 and every D (Theorem G′'s planted-norm form
+    when Σ_{j<2D} C(n, j) < 2ⁿ). Coordinate degree is defined as the real span of functions that
+    depend on at most D coordinates. Over the integers only degree 1 (in the form g_i(T) + c_i(a))
+    is covered; no integer analogue of Theorem G for D ≥ 2 is stated. Asymptotic thresholds
+    (D ≈ n/2 − O(√(n log n)) at M = 2ⁿ) are derived in the paper from these statements and a
+    binomial tail estimate, and are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "SubsetSumLowDegree.Modular.theoremG"
+      file: "SubsetSumLowDegree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SubsetSumLowDegree.Modular.theoremG_eq"
+      file: "SubsetSumLowDegree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SubsetSumLowDegree.Modular.theoremG'_norm"
+      file: "SubsetSumLowDegree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SubsetSumLowDegree.Modular.theoremG'"
+      file: "SubsetSumLowDegree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SubsetSumLowDegree.Modular.theoremH_le"
+      file: "SubsetSumLowDegree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SubsetSumLowDegree.Modular.theoremH"
+      file: "SubsetSumLowDegree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SubsetSumLowDegree.Integer.theoremI1_T"
+      file: "SubsetSumLowDegree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SubsetSumLowDegree.Integer.theoremI1_V1"
+      file: "SubsetSumLowDegree/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5 (Anthropic)"
+      framework: "Claude Code"
+      role: "Wrote essentially all the Lean, under the author's direction and review."
+
+fidelity:
+  divergences: >-
+    Expectations are normalised finite sums, not measure-theoretic integrals. Theorems hold for
+    every M ≥ 1 and every D (the paper states M ≥ 2 and D ≤ n + 1; the other cases are trivial or
+    follow). The count V n D = Σ_{j<D} C(n, j) is the paper's V_{D−1}. In the integer model the
+    weights range over {0, …, M − 1} and the null law Q′ is (uniform a) × (planted law of T);
+    for functions of T alone its second moment equals the planted one, so theoremI1_T is stated
+    with planted second moments.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Statements checked against the paper's theorem statements; Lean kernel check, axiom check,
+    and a check that every Challenge declaration has the same elaborated type (and, for
+    definitions, the same value) in the Solution.
+
+alignment:
+  namespace: "SubsetSumLowDegree"
+  statements:
+    - source: "Theorem G (modular, null norm), with equality"
+      lean: "SubsetSumLowDegree.Modular.theoremG"
+      module: "SubsetSumLowDegree.Solution"
+      status: "proved"
+    - source: "Theorem G, equality case"
+      lean: "SubsetSumLowDegree.Modular.theoremG_eq"
+      module: "SubsetSumLowDegree.Solution"
+      status: "proved"
+    - source: "Theorem G′ (i), planted versus null second moment"
+      lean: "SubsetSumLowDegree.Modular.theoremG'_norm"
+      module: "SubsetSumLowDegree.Solution"
+      status: "proved"
+    - source: "Theorem G′ (ii), planted-norm recovery bound"
+      lean: "SubsetSumLowDegree.Modular.theoremG'"
+      module: "SubsetSumLowDegree.Solution"
+      status: "proved"
+    - source: "Theorem H, upper bound"
+      lean: "SubsetSumLowDegree.Modular.theoremH_le"
+      module: "SubsetSumLowDegree.Solution"
+      status: "proved"
+    - source: "Theorem H, exact value"
+      lean: "SubsetSumLowDegree.Modular.theoremH"
+      module: "SubsetSumLowDegree.Solution"
+      status: "proved"
+    - source: "Theorem I1 (integer model, functions of T)"
+      lean: "SubsetSumLowDegree.Integer.theoremI1_T"
+      module: "SubsetSumLowDegree.Solution"
+      status: "proved"
+    - source: "Theorem I1 (integer model, g_i(T) + c_i(a))"
+      lean: "SubsetSumLowDegree.Integer.theoremI1_V1"
+      module: "SubsetSumLowDegree.Solution"
+      status: "proved"
