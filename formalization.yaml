@@ -9,8 +9,9 @@ project:
     coordinates; polynomials of total degree at most D in the numbers, or in their binary digits,
     are examples. Modulo M (a_j, T ∈ ZMod M): the largest correlation of coordinate-degree-D
     estimators with the signs 2x*_i − 1 is √(n(M−1)V)/2ⁿ in the null norm, with
-    V = Σ_{j<D} C(n, j), attained exactly (Theorem G); planted and null second moments agree up to
-    the factor 1 − Σ_{j<2D} C(n, j)/2ⁿ, which gives the same bound in the planted norm
+    V = Σ_{j<D} C(n, j), attained exactly (Theorem G); the planted second moment of a coordinate-degree-D
+    function is at least 1 − Σ_{j<2D} C(n, j)/2ⁿ times its null second moment, which gives the
+    recovery bound in the planted norm up to the factor (1 − Σ_{j<2D} C(n, j)/2ⁿ)^{−1/2}
     (Theorem G′); the low-degree detection advantage is exactly √(1 + (M−1)V/4ⁿ) (Theorem H).
     Over the integers (T not reduced): estimators that are functions of T alone, or of the form
     g_i(T) + c_i(a) (which contains coordinate degree 1), have total correlation at most the
@@ -61,7 +62,6 @@ classification:
     - "68Q17"
     - "68Q87"
     - "62B10"
-    - "11B13"
 
 status:
   scope: >-
@@ -130,8 +130,8 @@ automation:
 fidelity:
   divergences: >-
     Expectations are normalised finite sums, not measure-theoretic integrals. Theorems hold for
-    every M ≥ 1 and every D (the paper states M ≥ 2 and D ≤ n + 1; the other cases are trivial or
-    follow). The count V n D = Σ_{j<D} C(n, j) is the paper's V_{D−1}. In the integer model the
+    every M ≥ 1 and every D ≥ 0, as stated in the paper. The count V n D = Σ_{j<D} C(n, j) is the
+    paper's V(n, D). In the integer model the
     weights range over {0, …, M − 1} and the null law Q′ is (uniform a) × (planted law of T);
     for functions of T alone its second moment equals the planted one, so theoremI1_T is stated
     with planted second moments.
@@ -142,12 +142,13 @@ review:
   notes: >-
     Statements checked against the paper's theorem statements; Lean kernel check, axiom check,
     and a check that every Challenge declaration has the same elaborated type (and, for
-    definitions, the same value) in the Solution.
+    definitions, the same value) in the Solution, done by hand. Comparator itself has not been
+    run (it needs Linux sandboxing); it must be run on Linux before submission.
 
 alignment:
   namespace: "SubsetSumLowDegree"
   statements:
-    - source: "Theorem G (modular, null norm), with equality"
+    - source: "Theorem G (modular, null norm), upper bound"
       lean: "SubsetSumLowDegree.Modular.theoremG"
       module: "SubsetSumLowDegree.Solution"
       status: "proved"

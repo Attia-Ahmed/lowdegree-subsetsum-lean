@@ -35,19 +35,19 @@ Points `z : Fin (n+1) → ZMod M`; coordinate `castSucc j` is `a_j`, coordinate 
 * planted `P`: `a` uniform, `x*` uniform on `{0,1}^n`, `T = ⟨x*, a⟩` (`plantedExp`);
 * `lowDeg n M D` = `V_{≤D}`: real span of the functions depending on at most `D` of the `n+1`
   coordinates;
-* `V n D = Σ_{j<D} C(n,j)` is the paper's `V_{D−1}` (`V n 0 = 0` is the paper's `V_{−1} = 0`).
+* `V n D = Σ_{j<D} C(n,j)` is the paper's `V(n,D)` (so `V n 0 = 0`).
 
-## Main results (all for every `D : ℕ` and every `M ≥ 1`; the paper assumes `M ≥ 2`, `D ≤ n+1`)
-* `theoremG` : `Σ_i E_P[σ_i f_i] ≤ √(n(M−1)V_{D−1}) / 2^n · √(Σ_i E_Q f_i²)` for `f_i ∈ V_{≤D}`;
+## Main results (all for every `D : ℕ` and every `M ≥ 1`, as in the paper)
+* `theoremG` : `Σ_i E_P[σ_i f_i] ≤ √(n(M−1)V(n,D)) / 2^n · √(Σ_i E_Q f_i²)` for `f_i ∈ V_{≤D}`;
 * `theoremG_eq` : equality at `f_i = proj σ_i D = 2^n A_i ∈ V_{≤D}`;
-* `theoremG'_norm` : `(1 − V_{2D−1}/2^n) E_Q g² ≤ E_P g²` for `g ∈ V_{≤D}`;
-* `theoremG'` : if `V_{2D−1} < 2^n`, `Σ_i E_P[σ_i f_i] ≤ √(n(M−1)V_{D−1}/(4^n(1−P_{2D−1})))
+* `theoremG'_norm` : `(1 − V(n,2D)/2^n) E_Q g² ≤ E_P g²` for `g ∈ V_{≤D}`;
+* `theoremG'` : if `V(n,2D) < 2^n`, `Σ_i E_P[σ_i f_i] ≤ √(n(M−1)V(n,D)/(4^n(1−V(n,2D)/2^n)))
   · √(Σ_i E_P f_i²)`;
 * `theoremH_le`, `theoremH` : the greatest value of `E_P g / √(E_Q g²)` over nonzero
-  `g ∈ V_{≤D}` is `√(1 + (M−1)V_{D−1}/4^n)`.
+  `g ∈ V_{≤D}` is `√(1 + (M−1)V(n,D)/4^n)`.
 
-The three lemmas of §2 of the paper are `sum_phi_mul_eq_zero` (Lemma 1), `planted_weight`
-(Lemma 2, any weight `w` on `{0,1}^n`) and `sum_phi_mul_phi` (Lemma 3, unnormalised).
+The three lemmas of §3 of the paper are `sum_phi_mul_eq_zero` (Lemma 1), `sum_phi_mul_phi`
+(Lemma 2, unnormalised) and `planted_weight` (Lemma 3, any weight `w` on `{0,1}^n`).
 Theorem G′ (first part): terms with `|x| < 2D` are dropped (they are `≥ 0`), and for `|x| ≥ 2D`
 Lemma 1 gives `Σ_z 1_x g² = M⁻¹ Σ_z g²`.
 -/
@@ -113,7 +113,7 @@ lemma shift_apply (z : Pt n M) (c k : Fin (n + 1)) (u : ZMod M) :
 
 variable [NeZero M]
 
-/-- Note 27, Lemma 1. -/
+/-- Lemma 1 of the paper (one free coordinate). -/
 lemma sum_phi_mul_eq_zero (x : Fin n → Bool) (g : Pt n M → ℝ) (S : Finset (Fin (n + 1)))
     (hg : DependsOnFin g S) (c : Fin (n + 1))
     (hc : c = Fin.last n ∨ ∃ j, x j = true ∧ c = j.castSucc) (hcS : c ∉ S) :
@@ -230,7 +230,7 @@ lemma sum_ind (x : Fin n → Bool) : ∑ z : Pt n M, ind x z = (M : ℝ) ^ n := 
   simp only [mul_one] at this
   rw [this]; simp [ZMod.card]
 
-/-- Note 27, Lemma 3 (unnormalised Gram matrix). -/
+/-- Lemma 2 of the paper (unnormalised Gram matrix). -/
 lemma sum_phi_mul_phi (x y : Fin n → Bool) :
     ∑ z : Pt n M, phi x z * phi y z = if x = y then (M : ℝ) ^ (n + 1) * (M - 1) else 0 := by
   split_ifs with hxy
@@ -253,7 +253,7 @@ lemma sum_phi_mul_phi (x y : Fin n → Bool) :
       exact hnot y x j hy hx
     · exact hnot x y j hx hy
 
-/-- Note 27, Lemma 2 for a general weight `w` on `{0,1}^n` (unnormalised). -/
+/-- Lemma 3 of the paper, for a general weight `w` on `{0,1}^n` (unnormalised). -/
 lemma planted_weight (w : (Fin n → Bool) → ℝ) (h : Pt n M → ℝ) :
     (M : ℝ) * ∑ x, w x * ∑ a : Fin n → ZMod M, h (Fin.snoc a (ip x a))
       = ∑ x, w x * ∑ z, phi x z * h z + (∑ x, w x) * ∑ z, h z := by
@@ -277,7 +277,7 @@ noncomputable def plantedExp (h : Pt n M → (Fin n → Bool) → ℝ) : ℝ :=
   ((2 : ℝ) ^ n * (M : ℝ) ^ n)⁻¹ *
     ∑ x : Fin n → Bool, ∑ a : Fin n → ZMod M, h (Fin.snoc a (ip x a)) x
 
-/-- `V n D = Σ_{j < D} C(n, j)`, the paper's `V_{D−1}` (so `V n 0 = 0`). -/
+/-- `V n D = Σ_{j < D} C(n, j)`, the paper's `V(n,D)` (so `V n 0 = 0`). -/
 def V (n D : ℕ) : ℕ := ∑ j ∈ range D, n.choose j
 
 /-- The `x` with `|x| < D`. -/
@@ -355,7 +355,7 @@ lemma sum_proj_sq (w : (Fin n → Bool) → ℝ) (D : ℕ) :
   simp only [ite_eq_left_iff.mpr (fun h => absurd ‹x ∈ low n D› h)]
   ring
 
-/-- Lemma 2 for `g ∈ V_{≤D}`, in projected form. -/
+/-- Lemma 3 for `g ∈ V_{≤D}`, in projected form. -/
 lemma planted_eq_proj (w : (Fin n → Bool) → ℝ) (D : ℕ) (g : Pt n M → ℝ)
     (hg : g ∈ lowDeg n M D) :
     ∑ x, w x * ∑ a : Fin n → ZMod M, g (Fin.snoc a (ip x a))
@@ -413,7 +413,7 @@ lemma plantedExp_sgn (D : ℕ) (i : Fin n) (h : Pt n M → ℝ) (hh : h ∈ lowD
   ring
 
 /-- **Theorem G**: recovery bound in the null norm, for every `D`. The constant
-`V n D = Σ_{j<D} C(n,j)` is the paper's `V_{D−1}`. -/
+`V n D = Σ_{j<D} C(n,j)` is the paper's `V(n,D)`. -/
 theorem theoremG (D : ℕ) (f : Fin n → Pt n M → ℝ) (hf : ∀ i, f i ∈ lowDeg n M D) :
     ∑ i, plantedExp (fun z x => sgn x i * f i z)
       ≤ √(n * ((M : ℝ) - 1) * V n D) / 2 ^ n * √(∑ i, nullExp (fun z => f i z ^ 2)) := by
@@ -479,7 +479,7 @@ lemma sq_mem_lowDeg {D : ℕ} {g : Pt n M → ℝ} (hg : g ∈ lowDeg n M D) :
   funext z; simp [sq]
 
 /-- **Theorem G′**, first part: planted versus null second moment on `V_{≤D}`,
-`E_P g² ≥ (1 − P_{2D−1}) E_Q g²` with `P_{2D−1} = V n (2D) / 2^n`. -/
+`E_P g² ≥ (1 − V(n,2D)/2^n) E_Q g²`, with `V(n,2D) = V n (2D)`. -/
 theorem theoremG'_norm (D : ℕ) (g : Pt n M → ℝ) (hg : g ∈ lowDeg n M D) :
     (1 - (V n (2 * D) : ℝ) / 2 ^ n) * nullExp (fun z => g z ^ 2)
       ≤ plantedExp (fun z _ => g z ^ 2) := by
@@ -519,7 +519,7 @@ theorem theoremG'_norm (D : ℕ) (g : Pt n M → ℝ) (hg : g ∈ lowDeg n M D) 
     field_simp; ring]
   gcongr
 
-/-- **Theorem G′**, second part: recovery bound in the planted norm when `P_{2D−1} < 1`. -/
+/-- **Theorem G′**, second part: recovery bound in the planted norm when `V(n,2D) < 2^n`. -/
 theorem theoremG' (D : ℕ) (hD : V n (2 * D) < 2 ^ n) (f : Fin n → Pt n M → ℝ)
     (hf : ∀ i, f i ∈ lowDeg n M D) :
     ∑ i, plantedExp (fun z x => sgn x i * f i z)
@@ -588,7 +588,7 @@ lemma sum_likeLow_sq (D : ℕ) :
   push_cast; ring
 
 /-- **Theorem H**, upper bound: for every `g ∈ V_{≤D}`,
-`E_P g ≤ √(1 + (M−1) V_{D−1} / 4^n) · √(E_Q g²)`. -/
+`E_P g ≤ √(1 + (M−1) V(n,D) / 4^n) · √(E_Q g²)`. -/
 theorem theoremH_le (D : ℕ) (g : Pt n M → ℝ) (hg : g ∈ lowDeg n M D) :
     plantedExp (fun z _ => g z)
       ≤ √(1 + ((M : ℝ) - 1) * V n D / 4 ^ n) * √(nullExp (fun z => g z ^ 2)) := by
@@ -606,7 +606,7 @@ theorem theoremH_le (D : ℕ) (g : Pt n M → ℝ) (hg : g ∈ lowDeg n M D) :
     _ = _ := by rw [sum_likeLow_sq, sqrt_algebra hNpos (by positivity)]
 
 /-- **Theorem H**, exact value: over nonzero `g ∈ V_{≤D}` the greatest value of
-`E_P g / √(E_Q g²)` is `√(1 + (M−1) V_{D−1} / 4^n)`, attained at `likeLow`. -/
+`E_P g / √(E_Q g²)` is `√(1 + (M−1) V(n,D) / 4^n)`, attained at `likeLow`. -/
 theorem theoremH (D : ℕ) :
     IsGreatest {r : ℝ | ∃ g ∈ lowDeg n M D, g ≠ 0 ∧
         r = plantedExp (fun z _ => g z) / √(nullExp (fun z => g z ^ 2))}
@@ -657,7 +657,7 @@ example : ∑ i : Fin 2, plantedExp (M := 3) (fun z x => sgn x i * proj (fun x =
     (fun i => proj_mem _ 2)
   simpa using this
 
-/-- The condition of Theorem G′ holds at `n = 4`, `D = 1`: `V_1 = 1 + 4 = 5 < 16`. -/
+/-- The condition of Theorem G′ holds at `n = 4`, `D = 1`: `V(4,2) = 1 + 4 = 5 < 16`. -/
 example : V 4 (2 * 1) < 2 ^ 4 := by decide
 
 end SubsetSumLowDegree.Modular

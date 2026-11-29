@@ -84,7 +84,7 @@ noncomputable def plantedExp (h : Pt n M → (Fin n → Bool) → ℝ) : ℝ :=
   ((2 : ℝ) ^ n * (M : ℝ) ^ n)⁻¹ *
     ∑ x : Fin n → Bool, ∑ a : Fin n → ZMod M, h (Fin.snoc a (ip x a)) x
 
-/-- `V n D = Σ_{j < D} C(n, j)`, the paper's `V_{D−1}` (so `V n 0 = 0`). -/
+/-- `V n D = Σ_{j < D} C(n, j)`, the paper's `V(n,D)` (so `V n 0 = 0`). -/
 def V (n D : ℕ) : ℕ := ∑ j ∈ range D, n.choose j
 
 /-- The `x` with `|x| < D`. -/
@@ -95,7 +95,7 @@ noncomputable def proj (w : (Fin n → Bool) → ℝ) (D : ℕ) (z : Pt n M) : �
   ∑ x ∈ low n D, w x * phi x z
 
 /-- **Theorem G**: recovery bound in the null norm, for every `D`. The constant
-`V n D = Σ_{j<D} C(n,j)` is the paper's `V_{D−1}`. -/
+`V n D = Σ_{j<D} C(n,j)` is the paper's `V(n,D)`. -/
 theorem theoremG (D : ℕ) (f : Fin n → Pt n M → ℝ) (hf : ∀ i, f i ∈ lowDeg n M D) :
     ∑ i, plantedExp (fun z x => sgn x i * f i z)
       ≤ √(n * ((M : ℝ) - 1) * V n D) / 2 ^ n * √(∑ i, nullExp (fun z => f i z ^ 2)) := by
@@ -112,13 +112,13 @@ theorem theoremG_eq (D : ℕ) :
   sorry
 
 /-- **Theorem G′**, first part: planted versus null second moment on `V_{≤D}`,
-`E_P g² ≥ (1 − P_{2D−1}) E_Q g²` with `P_{2D−1} = V n (2D) / 2^n`. -/
+`E_P g² ≥ (1 − V(n,2D)/2^n) E_Q g²`, with `V(n,2D) = V n (2D)`. -/
 theorem theoremG'_norm (D : ℕ) (g : Pt n M → ℝ) (hg : g ∈ lowDeg n M D) :
     (1 - (V n (2 * D) : ℝ) / 2 ^ n) * nullExp (fun z => g z ^ 2)
       ≤ plantedExp (fun z _ => g z ^ 2) := by
   sorry
 
-/-- **Theorem G′**, second part: recovery bound in the planted norm when `P_{2D−1} < 1`. -/
+/-- **Theorem G′**, second part: recovery bound in the planted norm when `V(n,2D) < 2^n`. -/
 theorem theoremG' (D : ℕ) (hD : V n (2 * D) < 2 ^ n) (f : Fin n → Pt n M → ℝ)
     (hf : ∀ i, f i ∈ lowDeg n M D) :
     ∑ i, plantedExp (fun z x => sgn x i * f i z)
@@ -127,14 +127,14 @@ theorem theoremG' (D : ℕ) (hD : V n (2 * D) < 2 ^ n) (f : Fin n → Pt n M →
   sorry
 
 /-- **Theorem H**, upper bound: for every `g ∈ V_{≤D}`,
-`E_P g ≤ √(1 + (M−1) V_{D−1} / 4^n) · √(E_Q g²)`. -/
+`E_P g ≤ √(1 + (M−1) V(n,D) / 4^n) · √(E_Q g²)`. -/
 theorem theoremH_le (D : ℕ) (g : Pt n M → ℝ) (hg : g ∈ lowDeg n M D) :
     plantedExp (fun z _ => g z)
       ≤ √(1 + ((M : ℝ) - 1) * V n D / 4 ^ n) * √(nullExp (fun z => g z ^ 2)) := by
   sorry
 
 /-- **Theorem H**, exact value: over nonzero `g ∈ V_{≤D}` the greatest value of
-`E_P g / √(E_Q g²)` is `√(1 + (M−1) V_{D−1} / 4^n)`, attained at `likeLow`. -/
+`E_P g / √(E_Q g²)` is `√(1 + (M−1) V(n,D) / 4^n)`, attained at `likeLow`. -/
 theorem theoremH (D : ℕ) :
     IsGreatest {r : ℝ | ∃ g ∈ lowDeg n M D, g ≠ 0 ∧
         r = plantedExp (fun z _ => g z) / √(nullExp (fun z => g z ^ 2))}
