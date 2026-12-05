@@ -36,9 +36,11 @@ sources:
       are orthogonal to every function that leaves out one coordinate of supp(x) ∪ {T}, and form an
       orthogonal family of equal norms, so the degree-D projection of the likelihood ratio is the
       sum over candidates of weight below D. Over the integers: permutation symmetry of (a, x*)
-      and Cauchy–Schwarz on the joint space. Priority is not established: no systematic search of
-      prior work on planted Subset Sum was made; the method is the standard low-degree projection
-      argument.
+      and Cauchy–Schwarz on the joint space. The method is the standard low-degree projection
+      argument. These statements were not found in the literature checked (closest: planted and
+      low-degree number partitioning, arXiv:2309.15115 and arXiv:2505.20607; Gaussian Subset Sum by
+      stability, arXiv:2603.22192; lattice hardness, arXiv:2501.16517; sparse planted k-SUM modulo M
+      by reductions, IACR ePrint 2023/488); the search was limited, so no strong novelty claim is made.
   - title: "Computational barriers to estimation from low-degree polynomials"
     authors:
       - "T. Schramm"

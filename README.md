@@ -46,9 +46,19 @@ Files:
 
 Companion manuscript: A. Ahmed, *Low-degree bounds for planted Subset Sum, modulo M and over the
 integers* (in preparation, not yet public). It was written alongside this development and gives the
-same argument in prose; this repository is the public presentation accompanying it. Priority is not
-established: no systematic search of prior work on planted Subset Sum was made, and the low-degree
-projection method itself is standard (Schramm–Wein 2022).
+same argument in prose; this repository is the public presentation accompanying it.
+
+Prior work. The low-degree projection method is standard (Schramm–Wein 2022), and the `D`-wise
+uniformity behind the orthogonality step is folklore. We did not find these statements, or a
+low-degree analysis of planted Subset Sum modulo `M` or over the integers, in the literature we
+checked. The closest work: planted number partitioning (Kızıldağ, arXiv:2309.15115) and low-degree
+hardness for number partitioning (Mallarapu–Sellke, arXiv:2505.20607) treat the partition problem,
+not a planted target with uniform modular or integer weights; Yu–Zadik (arXiv:2603.22192) treat
+Gaussian Subset Sum by stability arguments; Vafa–Vaikuntanathan (arXiv:2501.16517) give
+lattice-based hardness; Agrawal–Saha–Schwartzbach–Vanukuri–Vasudevan (IACR ePrint 2023/488) study
+planted k-SUM modulo `M` in the sparse regime through reductions and conditional hardness, not
+low-degree bounds. The search was limited, so no strong novelty claim is made: the contribution is
+the exact statements and their formalization.
 
 Lean `v4.35.0-rc4`, Mathlib `f0469b25`. Build with `lake exe cache get && lake build`.
 Check with `python3 scripts/check.py .`.
