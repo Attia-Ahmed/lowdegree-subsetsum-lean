@@ -23,8 +23,9 @@ well such estimators can correlate with the signs `σ_i(x*) = 2x*_i − 1`.
 * `V n D = Σ_{j<D} C(n, j)`: the number of `x ∈ {0,1}ⁿ` with `|x| < D`;
 * `theoremG`, `theoremG_eq`: `Σ_i E_P[σ_i f_i] ≤ √(n(M−1)·V n D)/2ⁿ · √(Σ_i E_Q f_i²)` for all
   `f_i` of coordinate degree `≤ D`, with equality at explicit `f_i`;
-* `theoremG'_norm`, `theoremG'`: `E_P g² ≥ (1 − V n (2D)/2ⁿ) E_Q g²`, and the same recovery bound
-  in the planted norm `√(Σ_i E_P f_i²)`;
+* `theoremG'_norm`, `theoremG'`: `E_P g² ≥ (1 − V n (2D)/2ⁿ) E_Q g²` for every `D`, and, when
+  `V n (2D) < 2ⁿ`, the recovery bound in the planted norm `√(Σ_i E_P f_i²)` with the extra factor
+  `(1 − V n (2D)/2ⁿ)^{−1/2}` (the null-norm coefficient alone can fail in the planted norm);
 * `theoremH`: the greatest value of `E_P g / √(E_Q g²)` over nonzero `g` of coordinate degree
   `≤ D` is `√(1 + (M−1)·V n D/4ⁿ)`.
 

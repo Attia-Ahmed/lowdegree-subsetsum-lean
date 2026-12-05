@@ -32,12 +32,13 @@ sources:
     author_endorsement: "n/a"
     note: >-
       The author's companion manuscript (in preparation, not yet public), written alongside this
-      formalization; the exact bounds are first presented publicly in this repository. The argument: Modulo M: the centred indicators M·1[T = ⟨x, a⟩] − 1
+      formalization; this repository is the public presentation accompanying it. The argument: Modulo M: the centred indicators M·1[T = ⟨x, a⟩] − 1
       are orthogonal to every function that leaves out one coordinate of supp(x) ∪ {T}, and form an
       orthogonal family of equal norms, so the degree-D projection of the likelihood ratio is the
       sum over candidates of weight below D. Over the integers: permutation symmetry of (a, x*)
-      and Cauchy–Schwarz on the joint space. No earlier statement of these exact bounds was found;
-      the method is the standard low-degree projection argument.
+      and Cauchy–Schwarz on the joint space. Priority is not established: no systematic search of
+      prior work on planted Subset Sum was made; the method is the standard low-degree projection
+      argument.
   - title: "Computational barriers to estimation from low-degree polynomials"
     authors:
       - "T. Schramm"

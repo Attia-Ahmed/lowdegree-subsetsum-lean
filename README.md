@@ -46,7 +46,9 @@ Files:
 
 Companion manuscript: A. Ahmed, *Low-degree bounds for planted Subset Sum, modulo M and over the
 integers* (in preparation, not yet public). It was written alongside this development and gives the
-same argument in prose; this repository is the first public presentation of the exact bounds.
+same argument in prose; this repository is the public presentation accompanying it. Priority is not
+established: no systematic search of prior work on planted Subset Sum was made, and the low-degree
+projection method itself is standard (Schramm–Wein 2022).
 
 Lean `v4.35.0-rc4`, Mathlib `f0469b25`. Build with `lake exe cache get && lake build`.
 Check with `python3 scripts/check.py .`.
