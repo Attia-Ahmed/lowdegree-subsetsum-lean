@@ -673,10 +673,10 @@ Planted expectations are normalised sums over `(a, x)`. For a function `f` of `T
 right-hand side below is `Σ_i E_{Q′} f_i²` written as a planted sum.
 
 ## Main result
-* `theoremI1_T` : for all `f : Fin n → ℕ → ℝ`,
+* `theoremI1_T` : for `M > 0` (`[NeZero M]`) and all `f : Fin n → ℕ → ℝ`,
   `Σ_i E_P[σ_i f_i(T)] ≤ √(Σ_i E_{Q′} f_i(T)²)`.
 
-* `theoremI1_V1` : for all `g : Fin n → ℕ → ℝ` and `c : Fin n → (Fin n → Fin M) → ℝ`,
+* `theoremI1_V1` : for `M > 0` (`[NeZero M]`) and all `g : Fin n → ℕ → ℝ` and `c : Fin n → (Fin n → Fin M) → ℝ`,
   `Σ_i E_P[σ_i (g_i(T) + c_i(a))] ≤ √(Σ_i E_{Q′} (g_i(T) + c_i(a))²)`.
   Every `f_i ∈ V_{≤1}` has the form `g_i(T) + Σ_j h_{ij}(a_j)`, so this covers the paper's
   `V_{≤1}` (with `c_i` arbitrary in `a`); proof by centring `g_i`, `E_P[σ_i c_i(a)] = 0`,
@@ -760,7 +760,7 @@ lemma sum_sum_sum_comm (G : (Fin n → Fin M) → (Fin n → Bool) → Fin n →
 
 /-- **Theorem I1 (functions of `T` alone).** For every family `f_i` of functions of `T`,
 `Σ_i E_P[σ_i f_i(T)] ≤ √(Σ_i E_{Q′}[f_i(T)²])` (`E_{Q′} = E_P` on functions of `T`). -/
-theorem theoremI1_T (f : Fin n → ℕ → ℝ) :
+theorem theoremI1_T [NeZero M] (f : Fin n → ℕ → ℝ) :
     ∑ i, plantedExp (n := n) (M := M) (fun a x => sgn x i * f i (ip x a))
       ≤ Real.sqrt (∑ i, plantedExp (n := n) (M := M) (fun a x => f i (ip x a) ^ 2)) := by
   set X := ∑ i, ∑ a : Fin n → Fin M, ∑ x : Fin n → Bool, sgn x i * f i (ip x a) with hX
@@ -906,7 +906,7 @@ lemma var_le (g : ℕ → ℝ) (c : (Fin n → Fin M) → ℝ) :
   nlinarith [sq_nonneg (μ + C1 / (M : ℝ) ^ n)]
 
 /-- **Theorem I1, `V_{≤1}` form** (estimators `g_i(T) + c_i(a)`). -/
-theorem theoremI1_V1 (g : Fin n → ℕ → ℝ) (c : Fin n → (Fin n → Fin M) → ℝ) :
+theorem theoremI1_V1 [NeZero M] (g : Fin n → ℕ → ℝ) (c : Fin n → (Fin n → Fin M) → ℝ) :
     ∑ i, plantedExp (n := n) (M := M) (fun a x => sgn x i * (g i (ip x a) + c i a))
       ≤ Real.sqrt (∑ i, nullExp (n := n) (M := M) (fun t b => (g i t + c i b) ^ 2)) := by
   set μ : Fin n → ℝ := fun i => plantedExp (n := n) (M := M) (fun a x => g i (ip x a))

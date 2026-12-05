@@ -31,9 +31,9 @@ well such estimators can correlate with the signs `σ_i(x*) = 2x*_i − 1`.
 ## `SubsetSumLowDegree.Integer`: the target is an integer (`a_j ∈ {0, …, M−1}`, `T ∈ ℕ`)
 
 * null `Q′`: `a` uniform, independent of `T`, and `T` with its planted law (`nullExp`);
-* `theoremI1_T`: for functions `f_i(T)` of the target alone,
+* `theoremI1_T`: for `M > 0` (`[NeZero M]`) and functions `f_i(T)` of the target alone,
   `Σ_i E_P[σ_i f_i(T)] ≤ √(Σ_i E_P f_i(T)²)`;
-* `theoremI1_V1`: for `f_i = g_i(T) + c_i(a)` (this contains every function of coordinate
+* `theoremI1_V1`: for `M > 0` (`[NeZero M]`) and `f_i = g_i(T) + c_i(a)` (this contains every function of coordinate
   degree `≤ 1`), `Σ_i E_P[σ_i f_i] ≤ √(Σ_i E_{Q′} f_i²)`.
 
 Proofs: `SubsetSumLowDegree.Solution`.
@@ -163,13 +163,13 @@ noncomputable def nullExp (F : ℕ → (Fin n → Fin M) → ℝ) : ℝ :=
 
 /-- **Theorem I1 (functions of `T` alone).** For every family `f_i` of functions of `T`,
 `Σ_i E_P[σ_i f_i(T)] ≤ √(Σ_i E_{Q′}[f_i(T)²])` (`E_{Q′} = E_P` on functions of `T`). -/
-theorem theoremI1_T (f : Fin n → ℕ → ℝ) :
+theorem theoremI1_T [NeZero M] (f : Fin n → ℕ → ℝ) :
     ∑ i, plantedExp (n := n) (M := M) (fun a x => sgn x i * f i (ip x a))
       ≤ Real.sqrt (∑ i, plantedExp (n := n) (M := M) (fun a x => f i (ip x a) ^ 2)) := by
   sorry
 
 /-- **Theorem I1, `V_{≤1}` form** (estimators `g_i(T) + c_i(a)`). -/
-theorem theoremI1_V1 (g : Fin n → ℕ → ℝ) (c : Fin n → (Fin n → Fin M) → ℝ) :
+theorem theoremI1_V1 [NeZero M] (g : Fin n → ℕ → ℝ) (c : Fin n → (Fin n → Fin M) → ℝ) :
     ∑ i, plantedExp (n := n) (M := M) (fun a x => sgn x i * (g i (ip x a) + c i a))
       ≤ Real.sqrt (∑ i, nullExp (n := n) (M := M) (fun t b => (g i t + c i b) ^ 2)) := by
   sorry

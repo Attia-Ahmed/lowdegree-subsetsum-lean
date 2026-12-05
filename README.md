@@ -10,17 +10,20 @@ The theorems bound how well such estimators correlate with the signs `σ_i = 2x*
 These are bounds against one class of estimators. They say nothing about other polynomial-time
 algorithms. In particular they make no claim about P vs NP.
 
-**Modulo `M`** (`a_j, T ∈ ZMod M`, any `M ≥ 1`, any `D`; `V = Σ_{j<D} C(n, j)`):
+**Modulo `M`** (`a_j, T ∈ ZMod M`, any `M ≥ 1`; `V = Σ_{j<D} C(n, j)`; every `D` except where a
+condition on `D` is stated):
 
 - `SubsetSumLowDegree.Modular.theoremG`, `theoremG_eq`: for all `f_i` of coordinate degree `≤ D`,
   `Σ_i E_P[σ_i f_i] ≤ √(n(M−1)V)/2ⁿ · √(Σ_i E_Q f_i²)`, with `Q` uniform on `(ZMod M)^{n+1}`, and
-  equality at an explicit estimator (the centred sum of `M·1[T = ⟨x, a⟩] − 1` over `|x| < D`).
+  equality at the explicit estimator `f_i = Σ_{|x| < D} σ_i(x) (M·1[T = ⟨x, a⟩] − 1)`, each centred
+  indicator weighted by the candidate's sign `σ_i(x) = 2x_i − 1` (`proj (sgn · i) D` in Lean).
 - `theoremG'_norm`, `theoremG'`: `E_P g² ≥ (1 − Σ_{j<2D} C(n, j)/2ⁿ) E_Q g²` for `g` of
-  coordinate degree `≤ D`, and hence the recovery bound in the planted norm `√(Σ_i E_P f_i²)`.
+  coordinate degree `≤ D` (every `D`), and hence, when `V(n, 2D) = Σ_{j<2D} C(n, j) < 2ⁿ`, the
+  recovery bound in the planted norm `√(Σ_i E_P f_i²)`.
 - `theoremH_le`, `theoremH`: the greatest value of `E_P g / √(E_Q g²)` over nonzero `g` of
   coordinate degree `≤ D` is `√(1 + (M−1)V/4ⁿ)`.
 
-**Over the integers** (`a_j ∈ {0, …, M−1}`, `T ∈ ℕ` not reduced; null `Q′` = uniform `a` times
+**Over the integers** (`M ≥ 1`, `a_j ∈ {0, …, M−1}`, `T ∈ ℕ` not reduced; null `Q′` = uniform `a` times
 the planted law of `T`):
 
 - `SubsetSumLowDegree.Integer.theoremI1_T`: for functions `f_i(T)` of the target alone,
@@ -41,8 +44,9 @@ Files:
   statement against the Solution's theorem, checks `#print axioms`, and runs `lake comparator`
   on `leanexport` exports of both modules (on macOS without the Linux-only `bwrap` sandbox).
 
-Paper: A. Ahmed, *Low-degree bounds for planted Subset Sum, modulo M and over the integers*
-(preprint, 2026).
+Companion manuscript: A. Ahmed, *Low-degree bounds for planted Subset Sum, modulo M and over the
+integers* (in preparation, not yet public). It was written alongside this development and gives the
+same argument in prose; this repository is the first public presentation of the exact bounds.
 
 Lean `v4.35.0-rc4`, Mathlib `f0469b25`. Build with `lake exe cache get && lake build`.
 Check with `python3 scripts/check.py .`.

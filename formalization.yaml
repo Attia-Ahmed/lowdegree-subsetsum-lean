@@ -11,9 +11,9 @@ project:
     estimators with the signs 2x*_i − 1 is √(n(M−1)V)/2ⁿ in the null norm, with
     V = Σ_{j<D} C(n, j), attained exactly (Theorem G); the planted second moment of a coordinate-degree-D
     function is at least 1 − Σ_{j<2D} C(n, j)/2ⁿ times its null second moment, which gives the
-    recovery bound in the planted norm up to the factor (1 − Σ_{j<2D} C(n, j)/2ⁿ)^{−1/2}
-    (Theorem G′); the low-degree detection advantage is exactly √(1 + (M−1)V/4ⁿ) (Theorem H).
-    Over the integers (T not reduced): estimators that are functions of T alone, or of the form
+    recovery bound in the planted norm up to the factor (1 − Σ_{j<2D} C(n, j)/2ⁿ)^{−1/2} when
+    Σ_{j<2D} C(n, j) < 2ⁿ (Theorem G′); the low-degree detection advantage is exactly √(1 + (M−1)V/4ⁿ) (Theorem H).
+    Over the integers (T not reduced, M ≥ 1): estimators that are functions of T alone, or of the form
     g_i(T) + c_i(a) (which contains coordinate degree 1), have total correlation at most the
     trivial scale (Theorem I1). These are bounds against one class of estimators; they say nothing
     about other polynomial-time algorithms.
@@ -31,7 +31,8 @@ sources:
     relationship: "other"
     author_endorsement: "n/a"
     note: >-
-      The author's argument, formalized here. Modulo M: the centred indicators M·1[T = ⟨x, a⟩] − 1
+      The author's companion manuscript (in preparation, not yet public), written alongside this
+      formalization; the exact bounds are first presented publicly in this repository. The argument: Modulo M: the centred indicators M·1[T = ⟨x, a⟩] − 1
       are orthogonal to every function that leaves out one coordinate of supp(x) ∪ {T}, and form an
       orthogonal family of equal norms, so the degree-D projection of the likelihood ratio is the
       sum over candidates of weight below D. Over the integers: permutation symmetry of (a, x*)
@@ -130,7 +131,8 @@ automation:
 fidelity:
   divergences: >-
     Expectations are normalised finite sums, not measure-theoretic integrals. Theorems hold for
-    every M ≥ 1 and every D ≥ 0, as stated in the paper. The count V n D = Σ_{j<D} C(n, j) is the
+    every M ≥ 1 (the integer theorems carry the hypothesis [NeZero M], i.e. M > 0) and every D ≥ 0, except that the
+    planted-norm recovery bound (theoremG') assumes Σ_{j<2D} C(n, j) < 2ⁿ. The count V n D = Σ_{j<D} C(n, j) is the
     paper's V(n, D). In the integer model the
     weights range over {0, …, M − 1} and the null law Q′ is (uniform a) × (planted law of T);
     for functions of T alone its second moment equals the planted one, so theoremI1_T is stated
@@ -140,7 +142,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Statements checked against the paper's theorem statements; Lean kernel check, axiom check,
+    Statements checked against the companion manuscript's theorem statements; Lean kernel check, axiom check,
     and a check that every Challenge declaration has the same elaborated type (and, for
     definitions, the same value) in the Solution, done by hand. scripts/check.py compiles the
     Challenge and the Solution, elaborates every Challenge statement against the Solution's
