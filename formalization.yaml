@@ -18,15 +18,18 @@ project:
     trivial scale (Theorem I1). These are bounds against one class of estimators; they say nothing
     about other polynomial-time algorithms.
   authors:
-    - "Attia Ahmed"
+    - name: "Attia Ahmed"
+      orcid: "0009-0000-1970-1374"
   responsible_maintainers:
-    - "Attia Ahmed"
+    - name: "Attia Ahmed"
+      orcid: "0009-0000-1970-1374"
   license: "Apache-2.0"
 
 sources:
   - title: "Low-degree bounds for planted Subset Sum, modulo M and over the integers"
     authors:
-      - "Attia Ahmed"
+      - name: "Attia Ahmed"
+        orcid: "0009-0000-1970-1374"
     type: "original-proof"
     relationship: "other"
     author_endorsement: "n/a"
