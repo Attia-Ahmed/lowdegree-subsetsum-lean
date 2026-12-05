@@ -60,6 +60,9 @@ planted k-SUM modulo `M` in the sparse regime through reductions and conditional
 low-degree bounds. The search was limited, so no strong novelty claim is made: the contribution is
 the exact statements and their formalization.
 
+Registered on Palomar as [`PALOMAR-2026-12-05-000090`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000090&version=1)
+(version 1, commit `ff9e17d`, Comparator configuration `comparator.json`).
+
 Lean `v4.35.0-rc4`, Mathlib `f0469b25`. Build with `lake exe cache get && lake build`.
 Check with `python3 scripts/check.py .`.
 `#print axioms` for all eight theorems gives `propext`, `Classical.choice`, `Quot.sound`.
